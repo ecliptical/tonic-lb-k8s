@@ -10,9 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Upgraded `kube` from 4 to 5 and `k8s-openapi` from 0.28 to 0.29**
-  (Kubernetes API feature `v1_32` -> `v1_33`). Because `kube` types
-  appear in this crate's public API, downstream consumers must move to
-  `kube` 5 in lockstep; this is a breaking change for them.
+  (oldest supported Kubernetes API feature `v1_32` -> `v1_33`).
+- **Breaking: this crate no longer enables a `k8s-openapi` version
+  feature.** A project that uses it must depend on `k8s-openapi` 0.29
+  and enable the feature for its Kubernetes version, such as `v1_33`;
+  without one, the build fails. Before, enabling any version other than
+  this crate's own failed the build.
 - The minimum supported Rust version is now 1.89, which `kube` 5.0
   requires. `kube` 5.1 and later require Rust 1.95.
 
@@ -21,10 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Upgraded `kube` from 3 to 4 and `k8s-openapi` from 0.27 to 0.28**
-  (Kubernetes API feature `v1_31` → `v1_32`). Because `kube` types
-  appear in this crate's public API, downstream consumers must move to
-  `kube` 4 in lockstep; this is a breaking change for them, hence the
-  minor bump on 0.x.
+  (Kubernetes API feature `v1_31` → `v1_32`). A project that also
+  depends on `k8s-openapi` 0.28 cannot enable any other version
+  feature; doing so fails the build.
 
 ## [0.1.1] - 2026-05-14
 

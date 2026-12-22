@@ -22,13 +22,18 @@ This crate handles all of that automatically.
 
 ## Installation
 
-Add `tonic` and `tonic-lb-k8s` to your `Cargo.toml`:
+Add `tonic`, `tonic-lb-k8s` and `k8s-openapi` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
+k8s-openapi = { version = "0.29", features = ["v1_33"] }
 tonic = "0.14"
-tonic-lb-k8s = "0.1"
+tonic-lb-k8s = "0.2"
 ```
+
+### Kubernetes Version
+
+This crate uses `k8s-openapi` but does not choose a Kubernetes version for you. Your application must enable exactly one `k8s-openapi` version feature (`v1_33` to `v1_37`): the oldest API server version you want to support. Without one, the build fails. The `k8s-openapi` version must be the one this crate uses, 0.29.
 
 ### TLS Root Certificates
 
@@ -37,11 +42,11 @@ This crate uses `rustls` for TLS. Choose a root certificate feature based on you
 ```toml
 # For containers with system CA certificates (Alpine, Debian, etc.)
 # Enables native/system roots for tonic
-tonic-lb-k8s = { version = "0.1", features = ["tls-native-roots"] }
+tonic-lb-k8s = { version = "0.2", features = ["tls-native-roots"] }
 
 # For scratch/distroless images (no system CA certs)
 # Embeds Mozilla's root certs for both kube and tonic
-tonic-lb-k8s = { version = "0.1", features = ["tls-webpki-roots"] }
+tonic-lb-k8s = { version = "0.2", features = ["tls-webpki-roots"] }
 ```
 
 | Feature | kube | tonic | Use case |

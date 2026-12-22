@@ -184,7 +184,7 @@ tonic-lb-k8s/
 
 - **tonic 0.14**: gRPC framework (channel feature only)
 - **kube 5**: Kubernetes client (rustls-tls, aws-lc-rs, client, runtime)
-- **k8s-openapi 0.29**: Kubernetes API types (v1_33)
+- **k8s-openapi 0.29**: Kubernetes API types. The version feature (`v1_33`) is enabled only in `[dev-dependencies]`; the application chooses its own, because `k8s-openapi` fails to build when two are enabled. Commands that skip dev-dependencies (`cargo check`, `cargo clippy`, `cargo doc`, `cargo publish`) need `--features k8s-openapi/v1_33`.
 - **tokio 1**: Async runtime (sync feature only)
 - **futures 0.3**: Stream utilities
 - **tracing 0.1**: Structured logging
@@ -212,15 +212,15 @@ The crate uses `rustls-tls` with `aws-lc-rs` as the crypto backend for connectin
 
 ```toml
 # Default: kube uses system CA certs, tonic has no root certs configured by this crate
-tonic-lb-k8s = "0.1"
+tonic-lb-k8s = "0.2"
 
 # For containers with system CA certificates (Alpine, Debian, etc.)
 # Explicitly enables native roots for tonic
-tonic-lb-k8s = { version = "0.1", features = ["tls-native-roots"] }
+tonic-lb-k8s = { version = "0.2", features = ["tls-native-roots"] }
 
 # For scratch/distroless images (no system CA certs)
 # Enables webpki-roots for both kube and tonic
-tonic-lb-k8s = { version = "0.1", features = ["tls-webpki-roots"] }
+tonic-lb-k8s = { version = "0.2", features = ["tls-webpki-roots"] }
 ```
 
 **Note**: The features are not mutually exclusive, but you should choose one based on your deployment environment.
@@ -265,7 +265,7 @@ tonic-lb-k8s = { version = "0.1", features = ["tls-webpki-roots"] }
 
 - **rust-ci.yaml**: Runs on PR and push to main
   - `cargo fmt --check`
-  - `cargo clippy -- -D warnings`
+  - `cargo clippy --all --features k8s-openapi/v1_33 -- -D warnings`, and again with `k8s-openapi/latest`
   - `cargo test` with coverage instrumentation
   - Coverage report posted as PR comment
 
