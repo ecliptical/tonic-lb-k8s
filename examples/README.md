@@ -15,7 +15,7 @@ When deployed to Kubernetes, the client watches `EndpointSlice` resources to dis
 
 ### Prerequisites
 
-- Rust 1.88+ with protobuf compiler (`protoc`)
+- Rust 1.89+ with protobuf compiler (`protoc`)
 - Docker
 - Kubernetes cluster (local or remote)
 - kubectl configured to access your cluster

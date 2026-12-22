@@ -29,7 +29,9 @@ jobs:
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Run clippy
-        run: cargo clippy --all -- -D warnings
+        run: cargo clippy --all --features k8s-openapi/v1_33 -- -D warnings
+      - name: Run clippy with the newest Kubernetes version
+        run: cargo clippy --all --features k8s-openapi/latest -- -D warnings
 
   coverage:
     name: Run tests with coverage

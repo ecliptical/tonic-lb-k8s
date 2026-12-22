@@ -13,6 +13,11 @@
 //! multiplexes all requests over a single long-lived TCP connection, so all traffic goes
 //! to one pod. This crate handles endpoint discovery and connection management automatically.
 //!
+//! # Kubernetes version
+//!
+//! Your application must depend on the same `k8s-openapi` version as this crate and enable
+//! exactly one of its version features, such as `v1_33`. Without one, the build fails.
+//!
 //! # Usage
 //!
 //! ```ignore

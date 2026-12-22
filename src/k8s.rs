@@ -421,7 +421,11 @@ fn extract_ready_endpoints(slice: &EndpointSlice, port: &Port) -> HashSet<Socket
 
     let mut addrs = HashSet::new();
 
-    for ep in &slice.endpoints {
+    // `endpoints` is a `Vec` up to the `v1_35` feature and an `Option<Vec>`
+    // from `v1_36`; this conversion accepts both.
+    let endpoints: Option<&Vec<_>> = (&slice.endpoints).into();
+
+    for ep in endpoints.into_iter().flatten() {
         // EndpointConditions semantics (k8s discovery v1):
         //   * `ready`       - prepared to receive new traffic. `None` is
         //                     treated as ready.
