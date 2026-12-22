@@ -183,8 +183,8 @@ tonic-lb-k8s/
 ## Dependencies
 
 - **tonic 0.14**: gRPC framework (channel feature only)
-- **kube 3**: Kubernetes client (rustls-tls, aws-lc-rs, client, runtime)
-- **k8s-openapi 0.27**: Kubernetes API types (v1_31)
+- **kube 5**: Kubernetes client (rustls-tls, aws-lc-rs, client, runtime)
+- **k8s-openapi 0.29**: Kubernetes API types (v1_33)
 - **tokio 1**: Async runtime (sync feature only)
 - **futures 0.3**: Stream utilities
 - **tracing 0.1**: Structured logging

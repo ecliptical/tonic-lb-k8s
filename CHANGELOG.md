@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Upgraded `kube` from 4 to 5 and `k8s-openapi` from 0.28 to 0.29**
+  (Kubernetes API feature `v1_32` -> `v1_33`). Because `kube` types
+  appear in this crate's public API, downstream consumers must move to
+  `kube` 5 in lockstep; this is a breaking change for them.
+- The minimum supported Rust version is now 1.89, which `kube` 5.0
+  requires. `kube` 5.1 and later require Rust 1.95.
+
 ## [0.2.0] - 2026-06-16
 
 ### Changed
