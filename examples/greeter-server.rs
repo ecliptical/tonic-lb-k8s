@@ -7,7 +7,7 @@
 //! # Running locally
 //!
 //! ```bash
-//! cargo run --example greeter-server
+//! cargo run --features examples --example greeter-server
 //! ```
 //!
 //! # Environment Variables
