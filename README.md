@@ -28,7 +28,7 @@ Add `tonic`, `tonic-lb-k8s` and `k8s-openapi` to your `Cargo.toml`:
 [dependencies]
 k8s-openapi = { version = "0.29", features = ["v1_33"] }
 tonic = "0.14"
-tonic-lb-k8s = "0.2"
+tonic-lb-k8s = "0.3"
 ```
 
 ### Kubernetes Version
@@ -42,11 +42,11 @@ This crate uses `rustls` for TLS. Choose a root certificate feature based on you
 ```toml
 # For containers with system CA certificates (Alpine, Debian, etc.)
 # Enables native/system roots for tonic
-tonic-lb-k8s = { version = "0.2", features = ["tls-native-roots"] }
+tonic-lb-k8s = { version = "0.3", features = ["tls-native-roots"] }
 
 # For scratch/distroless images (no system CA certs)
 # Embeds Mozilla's root certs for both kube and tonic
-tonic-lb-k8s = { version = "0.2", features = ["tls-webpki-roots"] }
+tonic-lb-k8s = { version = "0.3", features = ["tls-webpki-roots"] }
 ```
 
 | Feature | kube | tonic | Use case |
@@ -156,7 +156,7 @@ rollouts, scale-downs, and crashes.
 ### Client-side: TLS SNI when targeting pod IPs
 
 When TLS is enabled and the `Endpoint` is built from a `SocketAddr`,
-tonic derives SNI from the URI authority — i.e. the **pod IP**. Server
+tonic derives SNI from the URI authority -- i.e. the **pod IP**. Server
 certificates almost never list pod IPs in their SAN; they list the
 Service DNS name. Without an explicit override, every TLS handshake
 will fail.

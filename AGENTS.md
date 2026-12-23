@@ -212,15 +212,15 @@ The crate uses `rustls-tls` with `aws-lc-rs` as the crypto backend for connectin
 
 ```toml
 # Default: kube uses system CA certs, tonic has no root certs configured by this crate
-tonic-lb-k8s = "0.2"
+tonic-lb-k8s = "0.3"
 
 # For containers with system CA certificates (Alpine, Debian, etc.)
 # Explicitly enables native roots for tonic
-tonic-lb-k8s = { version = "0.2", features = ["tls-native-roots"] }
+tonic-lb-k8s = { version = "0.3", features = ["tls-native-roots"] }
 
 # For scratch/distroless images (no system CA certs)
 # Enables webpki-roots for both kube and tonic
-tonic-lb-k8s = { version = "0.2", features = ["tls-webpki-roots"] }
+tonic-lb-k8s = { version = "0.3", features = ["tls-webpki-roots"] }
 ```
 
 **Note**: The features are not mutually exclusive, but you should choose one based on your deployment environment.
@@ -279,7 +279,7 @@ The project went through several refinements:
 2. Increased test coverage by extracting testable `process_event()`
 3. TLS configuration: `aws-lc-rs` alone is insufficient; need `rustls-tls` + `aws-lc-rs`
 4. Root certificates: Added `tls-native-roots` and `tls-webpki-roots` features to coordinate root certificate configuration for both kube and tonic dependencies
-5. **0.1.1 — Endpoint removal correctness fix.** The original
+5. **0.1.1 -- Endpoint removal correctness fix.** The original
    `process_event` only emitted `Remove` on whole-slice deletion, so
    pod removals from a still-present slice (the common case in
    rollouts) leaked dead IPs into the tonic balance channel and

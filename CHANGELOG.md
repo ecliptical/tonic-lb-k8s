@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
 ### Changed
 
 - **Upgraded `kube` from 4 to 5 and `k8s-openapi` from 0.28 to 0.29**
@@ -18,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   this crate's own failed the build.
 - The minimum supported Rust version is now 1.89, which `kube` 5.0
   requires. `kube` 5.1 and later require Rust 1.95.
+
+### Documentation
+
+- The commands for running the examples locally now include
+  `--features examples`, without which Cargo refuses to run them.
 
 ## [0.2.0] - 2026-06-16
 
@@ -87,6 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Dockerfiles, kind cluster setup, Kubernetes manifests, and a
   deploy script.
 
+[0.3.0]: https://github.com/ecliptical/tonic-lb-k8s/releases/tag/v0.3.0
 [0.2.0]: https://github.com/ecliptical/tonic-lb-k8s/releases/tag/v0.2.0
 [0.1.1]: https://github.com/ecliptical/tonic-lb-k8s/releases/tag/v0.1.1
 [0.1.0]: https://github.com/ecliptical/tonic-lb-k8s/releases/tag/v0.1.0
